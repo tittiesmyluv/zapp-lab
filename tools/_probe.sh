@@ -41,8 +41,8 @@ type)
     case $1 in
       ' ') key=spc;; ',' ) key=comma;; '[' ) key=bracket_left;; ']' ) key=bracket_right;;
       ':' ) key=shift-semicolon;; ';' ) key=semicolon;; '+' ) key=shift-equal;; '=' ) key=equal;;
-      '.' ) key=period;; '-' ) key=minus;; '/' ) key=slash;; '(' ) key=shift-9;; ')' ) key=shift-0;;
-      '*' ) key=shift-8;; '<' ) key=shift-comma;; '>' ) key=shift-period;; '?' ) key=shift-slash;;
+      '.' ) key=dot;; '-' ) key=minus;; '/' ) key=slash;; '(' ) key=shift-9;; ')' ) key=shift-0;;
+      '*' ) key=shift-8;; '<' ) key=shift-comma;; '>' ) key=shift-dot;; '?' ) key=shift-slash;;
       '!' ) key=shift-1;; '@' ) key=shift-2;; '#' ) key=shift-3;; '$' ) key=shift-4;; '%' ) key=shift-5;;
       '^' ) key=shift-6;; '&' ) key=shift-7;; '_' ) key=shift-minus;; '"' ) key=shift-apostrophe;;
       "'" ) key=apostrophe;; '|' ) key=shift-backslash;; '\' ) key=backslash;;
