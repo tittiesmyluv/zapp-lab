@@ -12,3 +12,4 @@
 | 2026-12-03 | 対応アクセラレータ | tcg, hvf の両方 | `qemu-system-x86_64 -accel help` |
 | 2026-12-03 | sudo NOPASSWD 対象 | port / diskutil / tmutil / brew / python(cdp) / pmset。caffeinate は対象外 | `sudo -n -l` |
 | 2026-12-03 | /opt/local サイズ | 7.2G | `du -sh`（Keychains 配下は権限で未計上） |
+| 2026-12-03 | zappm 取得 | `disk/minicpm5-2b-zeroapp-v21-q8_0.zappm` 2,684,620,800 バイト。規約の NVDIMM バッキング値と完全一致。先頭マジック `ZAPP5M01` | `stat -f %z` / `xxd` / HTTP content-length |
