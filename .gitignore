@@ -1,6 +1,7 @@
 _meta/
 *.zappm
 *.qcow2
-*.log*.iso
+*.log
+*.iso
 *.elf
 run/
