@@ -25,6 +25,7 @@ exec "$QEMU" \
   -smp 8 \
   -monitor stdio \
   -display cocoa \
+  -vga std \
   -nic none \
   -serial file:"$ZAPP/_meta/run-serial.log" \
   -d guest_errors \
