@@ -42,7 +42,12 @@ type)
       ' ') key=spc;; ',' ) key=comma;; '[' ) key=bracket_left;; ']' ) key=bracket_right;;
       ':' ) key=shift-semicolon;; ';' ) key=semicolon;; '+' ) key=shift-equal;; '=' ) key=equal;;
       '.' ) key=period;; '-' ) key=minus;; '/' ) key=slash;; '(' ) key=shift-9;; ')' ) key=shift-0;;
-      [a-z0-9] ) key="$1";;
+      '*' ) key=shift-8;; '<' ) key=shift-comma;; '>' ) key=shift-period;; '?' ) key=shift-slash;;
+      '!' ) key=shift-1;; '@' ) key=shift-2;; '#' ) key=shift-3;; '$' ) key=shift-4;; '%' ) key=shift-5;;
+      '^' ) key=shift-6;; '&' ) key=shift-7;; '_' ) key=shift-minus;; '"' ) key=shift-apostrophe;;
+      "'" ) key=apostrophe;; '|' ) key=shift-backslash;; '\' ) key=backslash;;
+      '{' ) key=shift-bracket_left;; '}' ) key=shift-bracket_right;; '`' ) key=grave_accent;;
+      '~' ) key=shift-grave_accent;; [a-z0-9] ) key="$1";;
       [A-Z] ) key="shift-$(echo $1 | tr A-Z a-z)";;
       * ) echo "UNKNOWN KEY: [$1] (stray=$key so far)" >&2; echo "STRAY:[$key]" >> "$M/type-residue.txt"; return;;
     esac
