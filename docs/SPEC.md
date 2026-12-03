@@ -52,3 +52,21 @@
   （starfield v6: 1回引きのみ出力、ticks 未還元のまま PF）
 - 代替案（未検証）: wrap を分岐でなく mask で畳む（`and edx,63` 等、Y を必ず範囲内に）
 
+## 語彙成功率表（最終・2026-12-03）
+| 語 | 結果 | 主死因 |
+|---|---|---|
+| flappy bird | ○ 一発通過(再現含め 2/2) | - |
+| pong | ○ 一発通過 | - |
+| gamma(自作語) | ○ v7 で成立 | 句で全失敗モード克服 |
+| dino | ○ 2回目 | v1=天井死→砂レシピで救済 |
+| falling sand | ✗ | パッチ混線·天井未達成 |
+| starfield | ✗ 7敗で閉鎖 | 展開文化→wrap 発明→戻り辺脱落 |
+| tetris | ✗ 1回 | 天井死(slot上限句をOverride) |
+| arkanoid | ✗ 1回 | 天井死(formula句をOverride) |
+
+## 複雑度の法則（確定）
+- 単一〜少数エンティティ語は短縮処方（`keep it under N tokens, no unrolled loops, no more than 4 state slots`）で通る
+- 盤面·グリッド·配列をコーパスが運ぶ語は、句·設計指令·slot上限のいずれでも通らない。2600 天井→切断→`invalid operand` / `duplicate label` の切断署名で判別
+- 救済は不可能ではないが、語の呼び方を変える（例: `block stack demo`）ほど効く。同じ語への再挑戦は決定性ゆえ無意味
+- 色指定は無視されることがある（dino: 白/灰/緑指定→シアン/赤/紫で描画）。視覚ゲートは輝度と動的差分で判定しており実害なし
+
