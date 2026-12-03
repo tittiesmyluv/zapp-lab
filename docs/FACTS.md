@@ -21,4 +21,10 @@
 | 2026-12-03 | プリセット5 | **成功**: #PF (line 2, CR2=0x10182F000) → PATCH 3044B/**230 insns** → Canary Crossing 実ゲーム稼働 (`repairs=1, 808 frames, 8 colors`)。実行時アセンブリ合成の裏取り成立 | `_meta/shots/p5-run.png` |
 | 2026-12-03 | AI 推論性能(ゲスト内実測) | prefill 約36-46 tok/s (4 cores)、decode 約5.6-8.9 tok/s。パッチは全て **try 1/6（1回成功）** | `_meta/run-serial.log` |
 | 2026-12-03 | guest_errors | セッション通算 **0 バイト**（トリプルフォルト等なし） | `_meta/qemu-debug.log` |
-| 2026-12-03 | 修復成功率 | 資料値 約1/4、本機実測 **3/3**（n=3、いずれも try 1/6 で一発）。n=3 につき断定不可。試行を重ね外れが出たら更新 | `docs/FACTS.md` 同日3行 / `_meta/run-serial.log` |
+| 2026-12-03 | 修復成功率 | 資料値 約1/4、本機実測 3/3 → **追試×3を追加し累計 6/6（全て try 1/6）**。n=6 でも外れなし。ホストウォーム時は prefill 1068 tok が 14.9s→**0.27s** に短縮（キャッシュ効く）、decode 安定 9-10 tok/s | `_meta/run-serial.log` |
+| 2026-12-03 | selftest | **6/6 PASSED**: #PF未映射WRITE(CR2=0xDEADBEEF)/RO页保護/#UD/#DE/APICタイマ割込先行/Ring3 mouse_box 合成実行 | `_meta/run-serial.log` / `_meta/shots/selftest.png` |
+| 2026-12-03 | 自由文プロンプト | **存在を確認**。`box`(打鍵ミス由来)・`bbox`・`starfield` いずれも `=== TASK ===` として受理され uasm 生成開始。help に載らない生成経路が実在。Apollo 提訴「helpに自由文経路が無い」は反証 | serial box/starfield 各 TASK ブロック |
+| 2026-12-03 | 自由文 `bbox` 実測 | 2600 tok 生成(decode 8.3 tok/s)→組立 line 242 `invalid operand`→PATCH 1/6 成功(5175B, 240 insns)→**frame 0 TIMEOUT(無限ループ)**→PATCH 2-6 全適用(5163B)も同TIMEOUT→**6/6 枯渇で graceful fail**, カーネル生存。単独 `bbox` は特殊コマンドではなく生成プロンプトとして処理された | serial 第2TASK ブロック |
+| 2026-12-03 | 自由文 `starfield` 実測 | 864 tok 生成→組立Error line 49/51/57 を PATCH 順次修復→Ring3到達(501B/114insns)→実行時 #PF(line 23/21/19, CR2=0x1010003C) を3回修復→**6/6 枯渇で graceful fail**, カーネル生存。小物モデルは失敗率上がる | serial 第3TASK ブロック |
+| 2026-12-03 | Ocean 終端の揺れ | 第1反復は **47180 frames 稼働して自然終了せず ESC で停止**(HUD指示通り)。第2/3反復は 4653/2376 frames で自然終了。終端条件がランダムseed的に揺れる | serial exited cleanly 各行 |
+| 2026-12-03 | **NVDIMM永続性： なし** | 2起動間の SHA256 完全一致(`work-sha-run1==run2`= 26aa8cdf...)。ゲストは NVDIMM を**読むだけで書かない**。模型・コードは毎ブートで再構成。「Zero OS/Disk」表示は文学的でなく技術的に正確だった | `_meta/work-sha-run{1,2}.txt` / diff: 一致 |
