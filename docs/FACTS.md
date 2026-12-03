@@ -21,3 +21,4 @@
 | 2026-12-03 | プリセット5 | **成功**: #PF (line 2, CR2=0x10182F000) → PATCH 3044B/**230 insns** → Canary Crossing 実ゲーム稼働 (`repairs=1, 808 frames, 8 colors`)。実行時アセンブリ合成の裏取り成立 | `_meta/shots/p5-run.png` |
 | 2026-12-03 | AI 推論性能(ゲスト内実測) | prefill 約36-46 tok/s (4 cores)、decode 約5.6-8.9 tok/s。パッチは全て **try 1/6（1回成功）** | `_meta/run-serial.log` |
 | 2026-12-03 | guest_errors | セッション通算 **0 バイト**（トリプルフォルト等なし） | `_meta/qemu-debug.log` |
+| 2026-12-03 | 修復成功率 | 資料値 約1/4、本機実測 **3/3**（n=3、いずれも try 1/6 で一発）。n=3 につき断定不可。試行を重ね外れが出たら更新 | `docs/FACTS.md` 同日3行 / `_meta/run-serial.log` |
