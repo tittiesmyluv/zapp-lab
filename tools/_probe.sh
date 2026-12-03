@@ -13,12 +13,12 @@ SER=$M/run-serial.log
 
 case "${1:-}" in
 start)
-  cp "$SER" "$M/serial-backup-pre-gamma-ocean.log"
-  cp "$M/qemu-debug.log" "$M/qemu-debug-backup-pre-gamma-ocean.log"
+  cp "$SER" "$M/serial-backup-pre-flappy.log"
+  cp "$M/qemu-debug.log" "$M/qemu-debug-backup-pre-flappy.log"
   rm -f "$MON"; mkfifo "$MON"
   # 書き側ホルダ（reader が出るまで open で滞留する子プロセス）
   ( sleep 14400 > "$MON" ) &
-  bash "$ZAPP/tools/run-hvf.sh" < "$MON" > "$M/run-gamma-ocean-mon.log" 2>&1 &
+  bash "$ZAPP/tools/run-hvf.sh" < "$MON" > "$M/run-flappy-mon.log" 2>&1 &
   echo "QEMU PID $!"
   ;;
 stop)
