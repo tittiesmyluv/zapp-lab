@@ -31,3 +31,16 @@
 - spec 明示により自走アニメ成立: 204B/49insns、初回OK、fault 0、7分以上連続 wrap 移動
 - 句なし時の失敗モード: 入力ガード封入(v1静止)、未定義ラベル(v2)、FB境界越え #PF(v3)、
   黒色で visual gate 落ち(v4)、call ヘルパ結合漏れの silent fail(v6)
+
+## 句の限界（starfield 4連敗+v5 で測定）
+- init のゼロdumpは句で消えない。`do not store any zero words` も無効
+- `do not unroll` は描画側にのみ効く。init には刺さらない
+- 無状態化（演算で位置を導出）も分布に上書きされる
+- **ただしスロットを20以下に落とすと天井死は消える（実証: 2600→158 tok、初回組立OK）**
+- 残る死因: wrap 等の演算をモデルが自前発明して #PF。
+  対策句案（未検証）: 「use the exact wrap formula written above, invent no other arithmetic」
+
+## 天井死の判定
+- 症状行が `undefined label` や `invalid operand` で、かつ 2600 tok 到達なら
+  内容の誤りではなく天井死。パッチは6回とも同一を再生するので即 ESC
+
