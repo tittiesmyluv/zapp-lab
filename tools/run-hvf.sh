@@ -21,6 +21,8 @@ exec "$QEMU" \
   -device nvdimm,memdev=nv0,id=nv0 \
   -cdrom "$ZAPP/disk/zero-app-os.iso" \
   -boot d \
+  -smp 4 \
+  -monitor stdio \
   -display cocoa \
   -vga std \
   -nic none \
