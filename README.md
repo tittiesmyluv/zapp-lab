@@ -1,6 +1,6 @@
 # zapp-lab
 
-2Bモデルが x86-64アセンブリを書いて、その場で動く。その主張を Intel Mac 1台で検証した。
+Zero-App OS（`llm.asm`）は、2Bモデルが x86-64アセンブリを書いてその場で動くと主張する。それを Intel Mac 1台で検証した。
 
 学習語6つのうち通ったのは3つ。自由文は、句を積むほど別の失敗に化けた。幅3pxを超える描画は、ついに通らなかった。
 
@@ -31,7 +31,31 @@ HVFで起動するまでは30分で済んだ。そこからが本題で、モデ
 | `block bar` | 自由文 | △ | 動きと3px描画は成立。視覚ゲート（32px超）に届かず |
 | `block sign` | 自由文 | ✗ | cmp列挙型・call列挙型の2連敗 |
 
-学習語の成否は難度だけでは決まらない。**語がコーパスから引きずる荷物**に依存する。`tetris` を `block stack demo` と言い換えた瞬間、盤面配列の展開は起きなくなる（[65d64e6](https://github.com/tittiesmyluv/zapp-lab/commit/65d64e6)）。
+学習語の成否は難度だけでは決まらない。**語がコーパスから引きずる荷物**に依存する。`tetris` を `block stack demo` と言い換えた瞬間、盤面配列の展開は起きなくなる（[65d64e6](https://github.com/tittiesmyluv/zapp-lab/commit/65d64e6)）。ただし描画の契約を足すと再燃する。言い換えが効くのは単一状態の動きまでで、幅を持たせた時点で破れる。
+
+## 入手
+
+重みとカーネルは HF から。合計 約2.5GiB。
+
+```
+mkdir -p disk run
+curl -L -o disk/zero-app-os.elf "https://huggingface.co/alesha-pro/I-Deleted-Linux-ZeroApp-2B/resolve/main/os/zero-app-os.elf?download=true"
+curl -L -o disk/minicpm5-2b-zeroapp-v21-q8_0.zappm "https://huggingface.co/alesha-pro/I-Deleted-Linux-ZeroApp-2B/resolve/main/zappm/minicpm5-2b-zeroapp-v21-q8_0.zappm?download=true"
+```
+
+zappm は 2,684,620,800 バイト。一致しなければ途中で切れている。
+
+QEMU は MacPorts から。HVF 有効のビルドが入る。
+
+```
+sudo port install qemu
+```
+
+作業用のクローンを1つ作る。`cp -c` は APFS のクローンなので容量を食わない。
+
+```
+cp -c disk/minicpm5-2b-zeroapp-v21-q8_0.zappm run/zappm-work.zappm
+```
 
 ## 環境
 
@@ -68,7 +92,7 @@ tools/ppm2png.sh run/x.ppm          # PNG 化
 
 | 類型 | 署名 | 実例 |
 |---|---|---|
-| 天井死 | `Generated 2600 tok` ＋ `line N invalid operand` または `undefined label` | 多数 |
+| 天井死 | `Generated 2600 tok` ＋ `line N invalid operand` または `undefined label` | 多数（例: [6b05e40](https://github.com/tittiesmyluv/zapp-lab/commit/6b05e40)） |
 | 天井死・store列挙型 | init で `mov dword [rbp+N],0` を数百行 | [392b9fd](https://github.com/tittiesmyluv/zapp-lab/commit/392b9fd) |
 | 天井死・cmp列挙型 | 行番号と全値を `cmp`/`je` で比較 | [35539a2](https://github.com/tittiesmyluv/zapp-lab/commit/35539a2) |
 | 天井死・call列挙型 | `call fill` を74回、`fill:` の定義0回 | [d986f05](https://github.com/tittiesmyluv/zapp-lab/commit/d986f05) |
