@@ -64,6 +64,7 @@
 | tetris | ✗ 1回 | 天井死(slot上限句をOverride) |
 | arkanoid | ✗ 1回 | 天井死(formula句をOverride) |
 | block stack demo（tetris言い換え） | △ | 単一状態は通過(113B)。可視化句を足すと天井死(v2/v3) |
+| block bar（tetris言い換え・第2案） | △ | **210tok初回組立OK**(126B/22insns)。動き+列挙3行描画は天井死しない。ただし1px幅3行=3pxは視覚ゲート閾値(>32px)未満で不通。wrapはcmp/jge符号付き発明 |
 
 ## 複雑度の法則（確定）
 - 単一〜少数エンティティ語は短縮処方（`keep it under N tokens, no unrolled loops, no more than 4 state slots`）で通る
