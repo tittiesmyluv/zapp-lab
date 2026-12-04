@@ -99,7 +99,7 @@ tools/ppm2png.sh run/x.ppm          # PNG 化
 | 天井死・store列挙型 | init で `mov dword [rbp+N],0` を数百行 | [392b9fd](https://github.com/tittiesmyluv/zapp-lab/commit/392b9fd) |
 | 天井死・cmp列挙型 | 行番号と全値を `cmp`/`je` で比較 | [35539a2](https://github.com/tittiesmyluv/zapp-lab/commit/35539a2) |
 | 天井死・call列挙型 | `call fill` を74回、`fill:` の定義0回 | [d986f05](https://github.com/tittiesmyluv/zapp-lab/commit/d986f05) |
-| 天井死・疑似レジスタ列挙型 | レジスタ初期化を数百行（`r15d` までゼロ化） | [docs/brickbreaker-v2-src.txt](docs/brickbreaker-v2-src.txt) |
+| 天井死・疑似レジスタ列挙型 | 実在しない `r16d` 以降を `mov rNd,0` で356本列挙（初回組立 line 26 で invalid operand 即死） | [docs/brickbreaker-v2-src.txt](docs/brickbreaker-v2-src.txt) |
 | 演算発明 | CR2 の桁違い（例 `0x4203ED3E0`） | [e2b71be](https://github.com/tittiesmyluv/zapp-lab/commit/e2b71be) |
 | 入力ガード封入 | 移動が `test r13d,` の下に埋まる | [77bd644](https://github.com/tittiesmyluv/zapp-lab/commit/77bd644) |
 | サイレント偏差 | `jb` を `cmp/jge` に置換、デッドコード、色の独創 | [faffce1](https://github.com/tittiesmyluv/zapp-lab/commit/faffce1) |
@@ -109,7 +109,7 @@ tools/ppm2png.sh run/x.ppm          # PNG 化
 
 これが一番再利用できる知見。
 
-`do not clear it` は init のゼロ掃除を止めない。`do not unroll` は描画側にだけ効く。無状態化まで上書きされる。**反復処理は、潰しても形を変えて再来する** — store列挙、cmp列挙、call列挙と変質し、いずれ2600に収束する。列挙が生き残るのは離散3ストアまで。この境界は上からも裏取れた。`block bar`（3ストア）は通ったが、`brick breaker` で幅 8px ＝ 9ストアを契約に入れた途端、列挙は**レジスタ初期化の嵐**（`mov r8d,0` を 360 行超。`r15d`＝FB base までゼロ化する）へ反転し、2600 天井・6/6 枯渇した（証跡は [`docs/brickbreaker-v2-src.txt`](docs/brickbreaker-v2-src.txt)）。
+`do not clear it` は init のゼロ掃除を止めない。`do not unroll` は描画側にだけ効く。無状態化まで上書きされる。**反復処理は、潰しても形を変えて再来する** — store列挙、cmp列挙、call列挙と変質し、いずれ2600に収束する。列挙が生き残るのは離散3ストアまで。この境界は上からも裏取れた。`block bar`（3ストア）は通ったが、`brick breaker` で幅 8px ＝ 9ストアを契約に入れた途端、列挙は**レジスタ初期化の嵐**（`mov r8d,0` から `r363d` まで356本連続。実在しない `r16d` 以降が原因で、2600 に届く前に初回組立 `line 26` で即 `invalid operand`）へ反転し、2600 天井・6/6 枯渇した（証跡は [`docs/brickbreaker-v2-src.txt`](docs/brickbreaker-v2-src.txt)）。
 
 有効だったのは、語を捨てて言い換えること、状態スロットを20以下に絞ること、そして描画の契約を最小にすることだった。
 
