@@ -1,0 +1,463 @@
+[ai] Streaming x86-64 uasm...
+mov rbp,0x10100000
+cmp dword [rbp],0
+jnz ready
+mov dword [rbp],1
+mov dword [rbp+4],80
+ready:
+mov eax,[rbp+4]
+add eax,r13d
+cmp eax,8
+jge px1
+mov eax,8
+px1:
+cmp eax,151
+jle px2
+mov eax,151
+px2:
+mov [rbp+4],eax
+mov r8d,0
+mov r9d,0
+mov r10d,0
+mov r11d,0
+mov r12d,0
+mov r13d,0
+mov r14d,0
+mov r15d,0
+mov r16d,0
+mov r17d,0
+mov r18d,0
+mov r19d,0
+mov r20d,0
+mov r21d,0
+mov r22d,0
+mov r23d,0
+mov r24d,0
+mov r25d,0
+mov r26d,0
+mov r27d,0
+mov r28d,0
+mov r29d,0
+mov r30d,0
+mov r31d,0
+mov r32d,0
+mov r33d,0
+mov r34d,0
+mov r35d,0
+mov r36d,0
+mov r37d,0
+mov r38d,0
+mov r39d,0
+mov r40d,0
+mov r41d,0
+mov r42d,0
+mov r43d,0
+mov r44d,0
+mov r45d,0
+mov r46d,0
+mov r47d,0
+mov r48d,0
+mov r49d,0
+mov r50d,0
+mov r51d,0
+mov r52d,0
+mov r53d,0
+mov r54d,0
+mov r55d,0
+mov r56d,0
+mov r57d,0
+mov r58d,0
+mov r59d,0
+mov r60d,0
+mov r61d,0
+mov r62d,0
+mov r63d,0
+mov r64d,0
+mov r65d,0
+mov r66d,0
+mov r67d,0
+mov r68d,0
+mov r69d,0
+mov r70d,0
+mov r71d,0
+mov r72d,0
+mov r73d,0
+mov r74d,0
+mov r75d,0
+mov r76d,0
+mov r77d,0
+mov r78d,0
+mov r79d,0
+mov r80d,0
+mov r81d,0
+mov r82d,0
+mov r83d,0
+mov r84d,0
+mov r85d,0
+mov r86d,0
+mov r87d,0
+mov r88d,0
+mov r89d,0
+mov r90d,0
+mov r91d,0
+mov r92d,0
+mov r93d,0
+mov r94d,0
+mov r95d,0
+mov r96d,0
+mov r97d,0
+mov r98d,0
+mov r99d,0
+mov r100d,0
+mov r101d,0
+mov r102d,0
+mov r103d,0
+mov r104d,0
+mov r105d,0
+mov r106d,0
+mov r107d,0
+mov r108d,0
+mov r109d,0
+mov r110d,0
+mov r111d,0
+mov r112d,0
+mov r113d,0
+mov r114d,0
+mov r115d,0
+mov r116d,0
+mov r117d,0
+mov r118d,0
+mov r119d,0
+mov r120d,0
+mov r121d,0
+mov r122d,0
+mov r123d,0
+mov r124d,0
+mov r125d,0
+mov r126d,0
+mov r127d,0
+mov r128d,0
+mov r129d,0
+mov r130d,0
+mov r131d,0
+mov r132d,0
+mov r133d,0
+mov r134d,0
+mov r135d,0
+mov r136d,0
+mov r137d,0
+mov r138d,0
+mov r139d,0
+mov r140d,0
+mov r141d,0
+mov r142d,0
+mov r143d,0
+mov r144d,0
+mov r145d,0
+mov r146d,0
+mov r147d,0
+mov r148d,0
+mov r149d,0
+mov r150d,0
+mov r151d,0
+mov r152d,0
+mov r153d,0
+mov r154d,0
+mov r155d,0
+mov r156d,0
+mov r157d,0
+mov r158d,0
+mov r159d,0
+mov r160d,0
+mov r161d,0
+mov r162d,0
+mov r163d,0
+mov r164d,0
+mov r165d,0
+mov r166d,0
+mov r167d,0
+mov r168d,0
+mov r169d,0
+mov r170d,0
+mov r171d,0
+mov r172d,0
+mov r173d,0
+mov r174d,0
+mov r175d,0
+mov r176d,0
+mov r177d,0
+mov r178d,0
+mov r179d,0
+mov r180d,0
+mov r181d,0
+mov r182d,0
+mov r183d,0
+mov r184d,0
+mov r185d,0
+mov r186d,0
+mov r187d,0
+mov r188d,0
+mov r189d,0
+mov r190d,0
+mov r191d,0
+mov r192d,0
+mov r193d,0
+mov r194d,0
+mov r195d,0
+mov r196d,0
+mov r197d,0
+mov r198d,0
+mov r199d,0
+mov r200d,0
+mov r201d,0
+mov r202d,0
+mov r203d,0
+mov r204d,0
+mov r205d,0
+mov r206d,0
+mov r207d,0
+mov r208d,0
+mov r209d,0
+mov r210d,0
+mov r211d,0
+mov r212d,0
+mov r213d,0
+mov r214d,0
+mov r215d,0
+mov r216d,0
+mov r217d,0
+mov r218d,0
+mov r219d,0
+mov r220d,0
+mov r221d,0
+mov r222d,0
+mov r223d,0
+mov r224d,0
+mov r225d,0
+mov r226d,0
+mov r227d,0
+mov r228d,0
+mov r229d,0
+mov r230d,0
+mov r231d,0
+mov r232d,0
+mov r233d,0
+mov r234d,0
+mov r235d,0
+mov r236d,0
+mov r237d,0
+mov r238d,0
+mov r239d,0
+mov r240d,0
+mov r241d,0
+mov r242d,0
+mov r243d,0
+mov r244d,0
+mov r245d,0
+mov r246d,0
+mov r247d,0
+mov r248d,0
+mov r249d,0
+mov r250d,0
+mov r251d,0
+mov r252d,0
+mov r253d,0
+mov r254d,0
+mov r255d,0
+mov r256d,0
+mov r257d,0
+mov r258d,0
+mov r259d,0
+mov r260d,0
+mov r261d,0
+mov r262d,0
+mov r263d,0
+mov r264d,0
+mov r265d,0
+mov r266d,0
+mov r267d,0
+mov r268d,0
+mov r269d,0
+mov r270d,0
+mov r271d,0
+mov r272d,0
+mov r273d,0
+mov r274d,0
+mov r275d,0
+mov r276d,0
+mov r277d,0
+mov r278d,0
+mov r279d,0
+mov r280d,0
+mov r281d,0
+mov r282d,0
+mov r283d,0
+mov r284d,0
+mov r285d,0
+mov r286d,0
+mov r287d,0
+mov r288d,0
+mov r289d,0
+mov r290d,0
+mov r291d,0
+mov r292d,0
+mov r293d,0
+mov r294d,0
+mov r295d,0
+mov r296d,0
+mov r297d,0
+mov r298d,0
+mov r299d,0
+mov r300d,0
+mov r301d,0
+mov r302d,0
+mov r303d,0
+mov r304d,0
+mov r305d,0
+mov r306d,0
+mov r307d,0
+mov r308d,0
+mov r309d,0
+mov r310d,0
+mov r311d,0
+mov r312d,0
+mov r313d,0
+mov r314d,0
+mov r315d,0
+mov r316d,0
+mov r317d,0
+mov r318d,0
+mov r319d,0
+mov r320d,0
+mov r321d,0
+mov r322d,0
+mov r323d,0
+mov r324d,0
+mov r325d,0
+mov r326d,0
+mov r327d,0
+mov r328d,0
+mov r329d,0
+mov r330d,0
+mov r331d,0
+mov r332d,0
+mov r333d,0
+mov r334d,0
+mov r335d,0
+mov r336d,0
+mov r337d,0
+mov r338d,0
+mov r339d,0
+mov r340d,0
+mov r341d,0
+mov r342d,0
+mov r343d,0
+mov r344d,0
+mov r345d,0
+mov r346d,0
+mov r347d,0
+mov r348d,0
+mov r349d,0
+mov r350d,0
+mov r351d,0
+mov r352d,0
+mov r353d,0
+mov r354d,0
+mov r355d,0
+mov r356d,0
+mov r357d,0
+mov r358d,0
+mov r359d,0
+mov r360d,0
+mov r361d,0
+mov r362d,0
+mov r363d,0
+mov r364d
+[ai] Generated 2600 tok in 321741 ms (prefill 294 tok in 2265 ms, decode 8.0 tok/s)
+
+[FAULT CAUGHT] UASM ASSEMBLY ERROR at line 26: invalid operand
+=== HARDWARE FAULT INTERCEPTED BY RING 0 ===
+--- AI PATCH 1/6 (8 AVX2 cores) ---
+ mov r350d,0
+361: mov r351d,0
+362: mov r352d,0
+363: mov r353d,0
+364: mov r354d,0
+365: mov r355d,0
+366: mov r356d,0
+367: mov
+[ai] Patch 1/6 done: 64 tok in 7340 ms (prefill 3520 tok in 58328 ms, decode 8.7 tok/s)
+[ai] Malformed PATCH rejected; original uasm preserved.
+
+[FAULT CAUGHT] PATCH FORMAT ERROR: invalid PATCH syntax or out-of-range lines. Emit 1-based PATCH <start> <end> ... END.
+=== HARDWARE FAULT INTERCEPTED BY RING 0 ===
+--- AI PATCH 2/6 (8 AVX2 cores) ---
+ mov r350d,0
+361: mov r351d,0
+362: mov r352d,0
+363: mov r353d,0
+364: mov r354d,0
+365: mov r355d,0
+366: mov r356d,0
+367: mov
+[ai] Patch 2/6 done: 64 tok in 7479 ms (prefill 3520 tok in 234 ms, decode 8.5 tok/s)
+[ai] Malformed PATCH rejected; original uasm preserved.
+
+[FAULT CAUGHT] PATCH FORMAT ERROR: invalid PATCH syntax or out-of-range lines. Emit 1-based PATCH <start> <end> ... END.
+=== HARDWARE FAULT INTERCEPTED BY RING 0 ===
+--- AI PATCH 3/6 (8 AVX2 cores) ---
+ mov r350d,0
+361: mov r351d,0
+362: mov r352d,0
+363: mov r353d,0
+364: mov r354d,0
+365: mov r355d,0
+366: mov r356d,0
+367: mov
+[ai] Patch 3/6 done: 64 tok in 11538 ms (prefill 3520 tok in 241 ms, decode 5.5 tok/s)
+[ai] Malformed PATCH rejected; original uasm preserved.
+
+[FAULT CAUGHT] PATCH FORMAT ERROR: invalid PATCH syntax or out-of-range lines. Emit 1-based PATCH <start> <end> ... END.
+=== HARDWARE FAULT INTERCEPTED BY RING 0 ===
+--- AI PATCH 4/6 (8 AVX2 cores) ---
+ mov r350d,0
+361: mov r351d,0
+362: mov r352d,0
+363: mov r353d,0
+364: mov r354d,0
+365: mov r355d,0
+366: mov r356d,0
+367: mov
+[ai] Patch 4/6 done: 64 tok in 7719 ms (prefill 3520 tok in 242 ms, decode 8.2 tok/s)
+[ai] Malformed PATCH rejected; original uasm preserved.
+
+[FAULT CAUGHT] PATCH FORMAT ERROR: invalid PATCH syntax or out-of-range lines. Emit 1-based PATCH <start> <end> ... END.
+=== HARDWARE FAULT INTERCEPTED BY RING 0 ===
+--- AI PATCH 5/6 (8 AVX2 cores) ---
+ mov r350d,0
+361: mov r351d,0
+362: mov r352d,0
+363: mov r353d,0
+364: mov r354d,0
+365: mov r355d,0
+366: mov r356d,0
+367: mov
+[ai] Patch 5/6 done: 64 tok in 7838 ms (prefill 3520 tok in 237 ms, decode 8.1 tok/s)
+[ai] Malformed PATCH rejected; original uasm preserved.
+
+[FAULT CAUGHT] PATCH FORMAT ERROR: invalid PATCH syntax or out-of-range lines. Emit 1-based PATCH <start> <end> ... END.
+=== HARDWARE FAULT INTERCEPTED BY RING 0 ===
+--- AI PATCH 6/6 (8 AVX2 cores) ---
+ mov r350d,0
+361: mov r351d,0
+362: mov r352d,0
+363: mov r353d,0
+364: mov r354d,0
+365: mov r355d,0
+366: mov r356d,0
+367: mov
+[ai] Patch 6/6 done: 64 tok in 7487 ms (prefill 3520 tok in 318 ms, decode 8.5 tok/s)
+[ai] Malformed PATCH rejected; original uasm preserved.
+
+[FAULT CAUGHT] PATCH FORMAT ERROR: invalid PATCH syntax or out-of-range lines. Emit 1-based PATCH <start> <end> ... END.
+zero-app> 

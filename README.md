@@ -30,6 +30,7 @@ HVFで起動するまでは30分で済んだ。そこからが本題で、モデ
 | `starfield` | 自由文 | ✗ | 7敗で閉鎖。展開→演算発明→戻り辺脱落と変質 |
 | `block bar` | 自由文 | △ | 動きと3px描画は成立。視覚ゲート（32px超）に届かず |
 | `block sign` | 自由文 | ✗ | cmp列挙型・call列挙型の2連敗 |
+| `brick breaker` | 自由文（`arkanoid` 言い換え） | ✗ | 2打。9ストア契約がレジスタ初期化列挙に反転し天井死 |
 
 学習語の成否は難度だけでは決まらない。**語がコーパスから引きずる荷物**に依存する。`tetris` を `block stack demo` と言い換えた瞬間、盤面配列の展開は起きなくなる（[65d64e6](https://github.com/tittiesmyluv/zapp-lab/commit/65d64e6)）。ただし描画の契約を足すと再燃する。言い換えが効くのは単一状態の動きまでで、幅を持たせた時点で破れる。
 
@@ -74,6 +75,8 @@ cp -c disk/minicpm5-2b-zeroapp-v21-q8_0.zappm run/zappm-work.zappm
 
 ## 再現
 
+`## 入手` を済ませ、`disk/` と `run/` に実体がある状態から始める。
+
 `tools/` に打鍵ドライバがある。`sendkey` を1キー0.35秒で送り、取りこぼしを防ぐ。QEMU のモニタは FIFO 経由。
 
 ```
@@ -105,14 +108,14 @@ tools/ppm2png.sh run/x.ppm          # PNG 化
 
 これが一番再利用できる知見。
 
-`do not clear it` は init のゼロ掃除を止めない。`do not unroll` は描画側にだけ効く。無状態化まで上書きされる。**反復処理は、潰しても形を変えて再来する** — store列挙、cmp列挙、call列挙と変質し、いずれ2600に収束する。列挙が生き残るのは離散3ストアまで。
+`do not clear it` は init のゼロ掃除を止めない。`do not unroll` は描画側にだけ効く。無状態化まで上書きされる。**反復処理は、潰しても形を変えて再来する** — store列挙、cmp列挙、call列挙と変質し、いずれ2600に収束する。列挙が生き残るのは離散3ストアまで。この境界は上からも裏取れた。`block bar`（3ストア）は通ったが、`brick breaker` で幅 8px ＝ 9ストアを契約に入れた途端、列挙は**レジスタ初期化の嵐**（`mov r8d,0` を 360 行超。`r15d`＝FB base までゼロ化する）へ反転し、2600 天井・6/6 枯渇した（証跡は [`docs/brickbreaker-v2-src.txt`](docs/brickbreaker-v2-src.txt)）。
 
 有効だったのは、語を捨てて言い換えること、状態スロットを20以下に絞ること、そして描画の契約を最小にすることだった。
 
 ## できなかったこと
 
-- 幅3px超の可視化（列挙3ストアの壁）
-- `tetris` `arkanoid` `falling sand`
+- 幅3px超の可視化（列挙3ストアの壁。`arkanoid` 系の言い換え `brick breaker` でも到達せず）
+- `tetris` `arkanoid` `falling sand`（言い換え `block stack demo` / `brick breaker` を含め閉鎖）
 - パッチループへの人手介入（モデル専用。窓が1.4秒しかない）
 
 ## 決定性
