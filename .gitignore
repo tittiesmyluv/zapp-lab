@@ -5,3 +5,4 @@ _meta/
 *.iso
 *.elf
 run/
+.DS_Store

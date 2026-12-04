@@ -1,0 +1,11 @@
+本リポジトリのハーネス（tools/、docs/、README）は MIT。
+ライセンス本文は LICENSE を参照。
+
+同梱しない外部成果物とその権利:
+- llm.asm / Zero-App OS カーネル — MIT, (c) Alexey Fateev
+  https://github.com/alesha-pro/llm.asm
+- I-Deleted-Linux-ZeroApp-2B（zappm / ELF / ISO） — Apache 2.0
+  https://huggingface.co/alesha-pro/I-Deleted-Linux-ZeroApp-2B
+- openbmb/MiniCPM5-2B（ベースモデル） — Apache 2.0
+
+ELF / zappm / ISO は再配布せず、取得手順のみ README に置く。
