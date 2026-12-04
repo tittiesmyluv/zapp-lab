@@ -65,6 +65,7 @@
 | arkanoid | ✗ 1回 | 天井死(formula句をOverride) |
 | block stack demo（tetris言い換え） | △ | 単一状態は通過(113B)。可視化句を足すと天井死(v2/v3) |
 | block bar（tetris言い換え・第2案） | △ | **210tok初回組立OK**(126B/22insns)。動き+列挙3行描画は天井死しない。ただし1px幅3行=3pxは視覚ゲート閾値(>32px)未満で不通。wrapはcmp/jge符号付き発明 |
+| block sign（block bar拡幅・36ストア列挙） | ✗ 1回 | **天井死(2600tok)。再燃**。"same twelve offsets"×3色の反復構造が r9 カウンタループ+`cmp r9d,0..220`比較連鎖の列挙文化を召喚(`line 470 invalid operand`)。**列挙の上限測定値: 同一パターンの3回以上の再利用はループ一般化を誘発する** |
 
 ## 複雑度の法則（確定）
 - 単一〜少数エンティティ語は短縮処方（`keep it under N tokens, no unrolled loops, no more than 4 state slots`）で通る
@@ -74,9 +75,11 @@
 - 分歧指示は同等の別命令に置換されることがある（v1: `jb wrap` 指示→`and eax,159` マスクで実装）。機能等価なら合格扱い
 - 描画量は可視ゲート基準を下回ることがある（block stack v1: 白1px のみで `nonbg=0`）。1エンティティでも描画は幅持ち（≥4px 四方）を命じる
 
-## silent deviation
+## silent deviation（型）
+- 符号なし比較 `jb` を `cmp/jge` の符号付きペアに置換（starfield v6, block bar v1）。X が正域なら実害なし
+- 計算だけして使わないデッドコードを挟む（block bar v1: `shr ecx,3`/`and edx,7`）
 - 色指定は無視されることがある。白/灰/緑を命じてもシアン/赤/紫で描かれる（dino v2）
-- 色は審美の要件にしない。判別できれば合格とする
+- いずれも契約が満たされる限り合格。句を足して矯正しない（矯正句が別の文化を召喚する実績あり）
 
 ## 法則の限界（block stack demo 検証, 2026-12-04）
 - tetris→block stack demo への言い換えは、単一状態の動きだけなら有効（v1: 113B/24insns 組立OK、
