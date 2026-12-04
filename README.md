@@ -1,10 +1,20 @@
 # zapp-lab
 
-Zero-App OS（`llm.asm` / `I-Deleted-Linux-ZeroApp-2B`）を、Intel Mac の HVF 上で独立に検証した記録。
+2Bモデルが x86-64アセンブリを書いて、その場で動く。その主張を Intel Mac 1台で検証した。
 
-学習済み6語の成否、自由文プロンプトが通る範囲、失敗の類型を、決定的な打鍵ハーネスで測定した。**幅3pxを超える可視化は、現行の語彙と処方では到達できなかった。** 以下はすべて、1台の MacBook Pro 上で実際に走らせた結果である。
+学習語6つのうち通ったのは3つ。自由文は、句を積むほど別の失敗に化けた。幅3pxを超える描画は、ついに通らなかった。
+
+以下はすべて、1台の MacBook Pro 上で実際に走らせた結果である。
 
 > 本リポジトリは複製研究であり、カーネルもモデルも作者のもの。帰属は [NOTICE](NOTICE) を参照。
+
+## なぜやったか
+
+Zero-App OS は「0GBディスクで2Bモデルがアセンブリを書く」と主張する。主張が大きいので、数字を自分の環境で見たかった。手元にあったのは 2019年の MacBook Pro 1台だけで、GPUもサーバもない。
+
+HVFで起動するまでは30分で済んだ。そこからが本題で、モデルは思った通りには書かない。書かない理由は毎回違い、句を足すと別の理由に変わる。その変化を記録するのが、このリポジトリの目的になった。
+
+派手な成果は無い。starfieldは7回失敗して閉じた。それでも、どこで何が起きるかは残せた。
 
 ## 結果
 
@@ -46,8 +56,8 @@ Zero-App OS（`llm.asm` / `I-Deleted-Linux-ZeroApp-2B`）を、Intel Mac の HVF
 tools/_probe.sh start <名前>        # セッション開始
 tools/_probe.sh type "flappy bird"  # 文字列を送る
 tools/_probe.sh enter
-tools/_probe.sh sd shots/x.ppm      # スクリーンダンプ
-tools/ppm2png.sh shots/x.ppm        # PNG 化
+tools/_probe.sh sd run/x.ppm        # スクリーンダンプ
+tools/ppm2png.sh run/x.ppm          # PNG 化
 ```
 
 差分計測は `tools/pixdiff.py`（変化画素数と色数）。視覚ゲートの判定はこの数値で行い、判定基準は非黒画素 32 超・色数 2 以上。
@@ -103,3 +113,7 @@ block bar / block sign の3px描画は画面の支配率が小さすぎるため
 ## ライセンス
 
 ハーネスと文書は MIT（[LICENSE](LICENSE)）。カーネル・モデル・重みは再配布せず、[NOTICE](NOTICE) に取得元を記す。
+
+誤りや追試があれば Issue へ。手元の環境で同じ表が再現するか、試してほしい。
+
+Status: 実験完了。追記は追試の結果のみ。
