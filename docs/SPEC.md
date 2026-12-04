@@ -63,10 +63,26 @@
 | starfield | ✗ 7敗で閉鎖 | 展開文化→wrap 発明→戻り辺脱落 |
 | tetris | ✗ 1回 | 天井死(slot上限句をOverride) |
 | arkanoid | ✗ 1回 | 天井死(formula句をOverride) |
+| block stack demo（tetris言い換え） | △ | 単一状態は通過(113B)。可視化句を足すと天井死(v2/v3) |
 
 ## 複雑度の法則（確定）
 - 単一〜少数エンティティ語は短縮処方（`keep it under N tokens, no unrolled loops, no more than 4 state slots`）で通る
 - 盤面·グリッド·配列をコーパスが運ぶ語は、句·設計指令·slot上限のいずれでも通らない。2600 天井→切断→`invalid operand` / `duplicate label` の切断署名で判別
 - 救済は不可能ではないが、語の呼び方を変える（例: `block stack demo`）ほど効く。同じ語への再挑戦は決定性ゆえ無意味
 - 色指定は無視されることがある（dino: 白/灰/緑指定→シアン/赤/紫で描画）。視覚ゲートは輝度と動的差分で判定しており実害なし
+- 分歧指示は同等の別命令に置換されることがある（v1: `jb wrap` 指示→`and eax,159` マスクで実装）。機能等価なら合格扱い
+- 描画量は可視ゲート基準を下回ることがある（block stack v1: 白1px のみで `nonbg=0`）。1エンティティでも描画は幅持ち（≥4px 四方）を命じる
+
+## silent deviation
+- 色指定は無視されることがある。白/灰/緑を命じてもシアン/赤/紫で描かれる（dino v2）
+- 色は審美の要件にしない。判別できれば合格とする
+
+## 法則の限界（block stack demo 検証, 2026-12-04）
+- tetris→block stack demo への言い換えは、単一状態の動きだけなら有効（v1: 113B/24insns 組立OK、
+  エッジ検出自前創作付き）。法則は「単一状態に限る」条件付きで成立
+- ただし可視化のための句（`4x4 square` / `nested loop` / `same ... as before` 参照）を足すと
+  同じ語でも盤面文化が再召喚され 2600 天井（v2: line 238, v3: line 3 undefined label）
+- v3 の署名: 冒頭 `jnz main` だけ出て `main:` 定義が切断で消える → `line 3: undefined label` が6回ミラー
+- 実務的帰結: 動きの契約と描画の契約を同時に積むと再膨張する。可視性は1行の列挙ストアで与え、
+  「square」「nested loop」の語は避ける（未検証: 列挙ストア句単独での回避）
 
