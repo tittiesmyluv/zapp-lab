@@ -1,61 +1,105 @@
-# zapp-lab — Zero-App OS 上の LLM 自律コード生成の実証研究
+# zapp-lab
 
-Zero-App OS（x86-64 自作砂-box OS）の Ring 3 に、LLM が打鍵した自然文 spec から
-x86-64 アセンブリを生成させて動かし、**どんな語が通り、どんな語が落ち、
-落ち方はどこで判別できるか**を独立検証するラボ。
+Zero-App OS（`llm.asm` / `I-Deleted-Linux-ZeroApp-2B`）を、Intel Mac の HVF 上で独立に検証した記録。
 
-- 事実（生データ）: `docs/FACTS.md`
-- spec 書式・ABI・語彙成功率表: `docs/SPEC.md`
-- 操作手順: `.clinerules/`
+学習済み6語の成否、自由文プロンプトが通る範囲、失敗の類型を、決定的な打鍵ハーネスで測定した。**幅3pxを超える可視化は、現行の語彙と処方では到達できなかった。** 以下はすべて、1台の MacBook Pro 上で実際に走らせた結果である。
+
+> 本リポジトリは複製研究であり、カーネルもモデルも作者のもの。帰属は [NOTICE](NOTICE) を参照。
+
+## 結果
+
+| 語 | 種別 | 結果 | 備考 |
+|---|---|---|---|
+| `flappy bird` | 学習語 | ○ | 一発通過。再現 2/2、HFカードと tok/insn/バイト数が3項目一致 |
+| `pong` | 学習語 | ○ | 一発通過 |
+| `dino` | 学習語 | ○ | 1回目は天井死。短縮処方で2回目に救済 |
+| `falling sand` | 学習語 | ✗ | 天井死、6/6枯渇 |
+| `tetris` | 学習語 | ✗ | 天井死（盤面配列の展開） |
+| `arkanoid` | 学習語 | ✗ | 天井死（brick配列の全面初期化） |
+| `bounce`（自作） | 自由文 | ○ | 7版。句の設計で全失敗モードを突破 |
+| `starfield` | 自由文 | ✗ | 7敗で閉鎖。展開→演算発明→戻り辺脱落と変質 |
+| `block bar` | 自由文 | △ | 動きと3px描画は成立。視覚ゲート（32px超）に届かず |
+| `block sign` | 自由文 | ✗ | cmp列挙型・call列挙型の2連敗 |
+
+学習語の成否は難度だけでは決まらない。**語がコーパスから引きずる荷物**に依存する。`tetris` を `block stack demo` と言い換えた瞬間、盤面配列の展開は起きなくなる（[65d64e6](https://github.com/tittiesmyluv/zapp-lab/commit/65d64e6)）。
 
 ## 環境
 
-- macOS 15.8.3 / Intel x86_64（i5-8257U, HVF 有効）
-- パッケージ管理は MacPorts のみ。QEMU は `/opt/local/bin/qemu-system-x86_64`
-- アクセラレータは `-accel hvf` 第一候補、拒否時のみ `-accel tcg -cpu max`
-- ゲスト RAM 3GB + NVDIMM バッキング 2,684,620,800B
-- ディスプレイ `-display cocoa` 1024x768x32
-
-## 再現手順
-
-全操作は `tools/_probe.sh` サブコマンドで行う。
+- macOS 15.8.3 / Intel Core i5-8257U（4C8T）/ 16GB / `kern.hv_support=1`
+- QEMU 11.1.4（MacPorts、HVFビルド）
+- ゲスト: 3GB、NVDIMM 2,684,620,800 B（`readonly=on`）
 
 ```
-bash tools/_probe.sh start          # ログ退避→FIFO→QEMU(HVF)起動
-bash tools/_probe.sh type '<spec>'  # 直接入力を serial へ打鍵（AI が uasm 生成）
-bash tools/_probe.sh k UP           # sendkey（UP/DOWN/LEFT/…, dot 注意）
-bash tools/_probe.sh sd _meta/shots/x.ppm   # screendump
-bash tools/_probe.sh stop           # monitor quit
-bash tools/ppm2png.sh               # shots/*.ppm → png/ へ一括変換
-python3 tools/pixdiff.py a.ppm b.ppm        # 2枚の画面差分 px 数（動作確認）
-python3 tools/_extract_runs.py _meta/serial-xxx.log  # 生成ログから実行記録抽出
+-machine pc,accel=hvf,nvdimm=on -smp 8 -m 3G,slots=2,maxmem=8G
+-object memory-backend-file,id=nv0,size=2684620800,mem-path=run/zappm-work.zappm,readonly=on,share=on
+-device nvdimm,memdev=nv0,id=nv0,unarmed=on
+-kernel disk/zero-app-os.elf -vga std
 ```
 
-生成の成否は serial log の署名で判別する（`docs/SPEC.md` 失敗分類節）。
- PATCH は**決定的ミラー**（同じ壊れた行を 6 回再生する）ため、
- 同一 spec の同語再挑戦は無意味。対抗手段は語の言い換え。
+結果は1台1ビルドのもの。ホスト差で変わりうる。
 
-## 主な成果物
+## 再現
 
-- 語彙成功率表（flappy/pong/gamma/dino…tetris/arkanoid/starfield）: `docs/SPEC.md`
-- 決定的生成的失敗モードの分類と実例コミット: 次節
-- スクリーンショット: `_meta/shots/png/*.png`（元 PPM は同 zip）
+`tools/` に打鍵ドライバがある。`sendkey` を1キー0.35秒で送り、取りこぼしを防ぐ。QEMU のモニタは FIFO 経由。
 
-## 失敗の分類（質ごと）
+```
+tools/_probe.sh start <名前>        # セッション開始
+tools/_probe.sh type "flappy bird"  # 文字列を送る
+tools/_probe.sh enter
+tools/_probe.sh sd shots/x.ppm      # スクリーンダンプ
+tools/ppm2png.sh shots/x.ppm        # PNG 化
+```
 
-| 類型 | 署名 | 実例 | コミット |
-|---|---|---|---|
-| 天井死 | 出力が 2600 tok で切断→`invalid operand`/`undefined label` 等の断切 | starfield 連敗, tetris, arkanoid, block sign 系列（store列挙→**比較連鎖列挙**→**call列挙**と反復処理が形を変えて再燃） | `65d64e6` `e2b71be` `939988c` |
-| 演算発明 | wrap 等をモデルが自前発明（符号付き比較・戻り辺脱落）→ #PF | starfield v5/v6（CR2=0x4203ED3E0） | `e2b71be` `55c92e8` |
-| 入力ガード封入 | 全描画/移動が入力ビットガード内に閉じ idle 化 | falling sand 初版, γ初期 | `faffce1` |
-| silent deviation | fault 0 のまま期待と異なる動作（結合漏れ/1px描画/色無視/jb→and置換） | γ-v6, block stack v1, dino | `77bd644` `392b9fd` `939988c` |
-| 視覚ゲート不通 | 組立 OK・稼働するが描画面積がゲート下限未満 | block stack v1(nonbg=0), block bar(nonbg=3) | `392b9fd` |
+差分計測は `tools/pixdiff.py`（変化画素数と色数）。視覚ゲートの判定はこの数値で行い、判定基準は非黒画素 32 超・色数 2 以上。
 
-落ちた記録（starfield 7 敗の経過は `55c92e8` 前後の FACTS 各行）は
-成功 以上に再現性検証の価値があるため全行程を残す。
+## 失敗の類型
 
-## 制限事項
+症状の署名で分類できる。実例はハッシュで辿れる。
 
-- `_meta/` 配下の log・ppm は実験の都度上書きされうる。恒久記録は本 doc 群とコミット履歴
-- `~/dev-env`、`~/pwn-dev` は別リポジトリ（触らない）
-- 詳細な実験規約は `AGENTS.md` と `.clinerules/` を参照
+| 類型 | 署名 | 実例 |
+|---|---|---|
+| 天井死 | `Generated 2600 tok` ＋ `line N invalid operand` または `undefined label` | 多数 |
+| 天井死・store列挙型 | init で `mov dword [rbp+N],0` を数百行 | [392b9fd](https://github.com/tittiesmyluv/zapp-lab/commit/392b9fd) |
+| 天井死・cmp列挙型 | 行番号と全値を `cmp`/`je` で比較 | [35539a2](https://github.com/tittiesmyluv/zapp-lab/commit/35539a2) |
+| 天井死・call列挙型 | `call fill` を74回、`fill:` の定義0回 | [d986f05](https://github.com/tittiesmyluv/zapp-lab/commit/d986f05) |
+| 演算発明 | CR2 の桁違い（例 `0x4203ED3E0`） | [e2b71be](https://github.com/tittiesmyluv/zapp-lab/commit/e2b71be) |
+| 入力ガード封入 | 移動が `test r13d,` の下に埋まる | [77bd644](https://github.com/tittiesmyluv/zapp-lab/commit/77bd644) |
+| サイレント偏差 | `jb` を `cmp/jge` に置換、デッドコード、色の独創 | [faffce1](https://github.com/tittiesmyluv/zapp-lab/commit/faffce1) |
+| 視覚ゲート不通 | `nonbg` と `colors` が閾値未満 | [672e25f](https://github.com/tittiesmyluv/zapp-lab/commit/672e25f) |
+
+## 句を足すと別の文化を召喚する
+
+これが一番再利用できる知見。
+
+`do not clear it` は init のゼロ掃除を止めない。`do not unroll` は描画側にだけ効く。無状態化まで上書きされる。**反復処理は、潰しても形を変えて再来する** — store列挙、cmp列挙、call列挙と変質し、いずれ2600に収束する。列挙が生き残るのは離散3ストアまで。
+
+有効だったのは、語を捨てて言い換えること、状態スロットを20以下に絞ること、そして描画の契約を最小にすることだった。
+
+## できなかったこと
+
+- 幅3px超の可視化（列挙3ストアの壁）
+- `tetris` `arkanoid` `falling sand`
+- パッチループへの人手介入（モデル専用。窓が1.4秒しかない）
+
+## 決定性
+
+同一プロンプトは同一プログラムを返す。`flappy bird` は2回とも `1,595 tok / 230 insns / 1,074 B` で、HFカードの公開値と一致した（[0341ec7](https://github.com/tittiesmyluv/zapp-lab/commit/0341ec7)、[05e711b](https://github.com/tittiesmyluv/zapp-lab/commit/05e711b)）。揺れるのは実時間だけ。
+
+したがって**リトライは原則無効**。パッチ6回が同一内容を再生するのはこれが理由で、変えるべきは文脈であって回数ではない。
+
+## スクリーンショット
+
+代表を以下に置く。全61枚は [shots/](shots/) にある。
+
+![起動直後](shots/boot-1core.png)
+![flappy bird の生成結果](shots/flappy-a.png)
+![#PF の赤HUDとOcean](shots/p1-hud2.png)
+![Canary Crossing の実行](shots/p5-run.png)
+![selftest 6/6](shots/selftest.png)
+![dino の実行](shots/dino-a.png)
+
+block bar / block sign の3px描画は画面の支配率が小さすぎるため、PixDiff の数値（nonbg/colors）で判定した。画面写真の代わりに数値が証跡になる。
+
+## ライセンス
+
+ハーネスと文書は MIT（[LICENSE](LICENSE)）。カーネル・モデル・重みは再配布せず、[NOTICE](NOTICE) に取得元を記す。
