@@ -70,6 +70,8 @@
  | 2026-12-04 | **ops: shots を PNG 化。142MB→5.3MB** | `tools/ppm2png.sh` 新設(macOS 標準 `sips` が P6 PPM を直接受理、qlmanage 不要)。61 枚を 1024x768 PNG(各約36KB)へ変換し、元 ppm は `png/ppm-archive.zip`(2.1MB) に退避 | `_meta/shots/png/` |
  | 2026-12-04 | **block bar v1: 動き契約+列挙3行描画は天井死しない。ただし1px幅では視覚ゲート不可** | 語を`block bar`へ変更し描画を`imul eax,4`+バイト直書き([r15+rax]/+640/+1280=1px×3行)に絞る → **210 tok 初回組立OK 126B/22insns**、ダンプ文化なし(run-onceフラグも忠実)。ただし描画は仕様どおり**1px幅×3行=3px**でゲート閾値(>32px,2色)未満(`nonbg=3, colors=1`)。wrapは再び`cmp/jge`符号付き発明+デッドコード(shr,3/and,7)だが契約履行に影響なし。PATCH 6回は同一failed行のミラーのみ。**帰結: 動き+最小描画の共存は実証。閾値を越える描画幅を契約に込める方法が次の課題** | `_meta/blockbar-v1-src.txt`, `_meta/serial-blockbar.log` |
  | 2026-12-04 | **block sign v1: 36ストア列挙は天井死。「列挙の上限」を測定** | block bar 成功処方の拡幅版("twelve offsets +0..+44"×3色=36ストア+900tok上限) → **2600 天井**(`line 470 invalid operand`)。断裂は色選択部: モデルは列挙せず `row:` カウンタループを立て、行番号 r9d と **0..220 全値の `cmp/je` 比較連鎖を列挙**(stripes 文化解釈+比較列挙で膨張)。init ダンプではなく「比較の列挙」型の天井死は初型。**法則の精緻化: 単一パターンの離散再利用が3回以上(bus×3色)になると、列挙はループ一般化に反転する。block bar v1(3ストア離散)はセーフ、block sign(同型×3+色違い)はアウト。描画幅と列挙はトレードオフ** | `_meta/blocksign-v1-src.txt`, `_meta/serial-blocksign.log` |
+ | 2026-12-04 | **block sign v2: ループ受入+色ビット判定も通らず。列挙反転は「call ヘルパ列挙」へ形を変え、series 完結** | 予測(test bl,1 で比較連鎖回避)は的中したが、今度は **`call fill` を74回列挙、`fill:` の定義は0回**(`line 409 invalid operand` 天井死、PATCH 6回は形式エラー全滅)。 Silent deviation 併発: bit16 edge ガードに 2個目 slot `[rbp+8]` を無断追加(one state slot only 違反)、色は 0x00FFC020 を独自生成。**系列の最終法則: 同一パターンの反復は、ストア列挙(v1)→比較列挙(v1拡幅)→call列挙(v2)と形を変え続けるだけで、いずれも 2600 天井に収束する。列挙の生存圏は block bar v1 実績の「離散3ストア以下」で確定。幅>3px の可視化は現行語彙・処方の枠では到達不可** | `_meta/blocksign-v2-src.txt`, `_meta/serial-blocksign-v2.log` |
+
 
 
 

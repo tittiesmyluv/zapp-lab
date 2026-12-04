@@ -45,7 +45,7 @@ python3 tools/_extract_runs.py _meta/serial-xxx.log  # 生成ログから実行�
 
 | 類型 | 署名 | 実例 | コミット |
 |---|---|---|---|
-| 天井死 | 出力が 2600 tok で切断→`invalid operand`/`undefined label` 等の断切 | starfield 連敗, tetris, arkanoid, block sign（比較連鎖列挙型は新亜種） | `65d64e6` `e2b71be` `939988c` |
+| 天井死 | 出力が 2600 tok で切断→`invalid operand`/`undefined label` 等の断切 | starfield 連敗, tetris, arkanoid, block sign 系列（store列挙→**比較連鎖列挙**→**call列挙**と反復処理が形を変えて再燃） | `65d64e6` `e2b71be` `939988c` |
 | 演算発明 | wrap 等をモデルが自前発明（符号付き比較・戻り辺脱落）→ #PF | starfield v5/v6（CR2=0x4203ED3E0） | `e2b71be` `55c92e8` |
 | 入力ガード封入 | 全描画/移動が入力ビットガード内に閉じ idle 化 | falling sand 初版, γ初期 | `faffce1` |
 | silent deviation | fault 0 のまま期待と異なる動作（結合漏れ/1px描画/色無視/jb→and置換） | γ-v6, block stack v1, dino | `77bd644` `392b9fd` `939988c` |

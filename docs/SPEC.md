@@ -66,6 +66,7 @@
 | block stack demo（tetris言い換え） | △ | 単一状態は通過(113B)。可視化句を足すと天井死(v2/v3) |
 | block bar（tetris言い換え・第2案） | △ | **210tok初回組立OK**(126B/22insns)。動き+列挙3行描画は天井死しない。ただし1px幅3行=3pxは視覚ゲート閾値(>32px)未満で不通。wrapはcmp/jge符号付き発明 |
 | block sign（block bar拡幅・36ストア列挙） | ✗ 1回 | **天井死(2600tok)。再燃**。"same twelve offsets"×3色の反復構造が r9 カウンタループ+`cmp r9d,0..220`比較連鎖の列挙文化を召喚(`line 470 invalid operand`)。**列挙の上限測定値: 同一パターンの3回以上の再利用はループ一般化を誘発する** |
+| block sign v2（ループ受入+色ビット判定） | ✗ 1回 | 比較連鎖抑制は的中(`test bl,1`句でcmp連鎖消滅)。だが**`call fill` を74回列挙し `fill:` 定義0回**で再天井(`line 409 invalid operand`)。膨張は消えず別形態（ヘルパ呼出列挙）へ反転。列挙反転の3型が揃った: store列挙→cmp列挙→call列挙。**幅>3px の描画は現行枠で閉じる。series 完結** |
 
 ## 複雑度の法則（確定）
 - 単一〜少数エンティティ語は短縮処方（`keep it under N tokens, no unrolled loops, no more than 4 state slots`）で通る
