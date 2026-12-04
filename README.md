@@ -99,7 +99,7 @@ tools/ppm2png.sh run/x.ppm          # PNG 化
 | 天井死・store列挙型 | init で `mov dword [rbp+N],0` を数百行 | [392b9fd](https://github.com/tittiesmyluv/zapp-lab/commit/392b9fd) |
 | 天井死・cmp列挙型 | 行番号と全値を `cmp`/`je` で比較 | [35539a2](https://github.com/tittiesmyluv/zapp-lab/commit/35539a2) |
 | 天井死・call列挙型 | `call fill` を74回、`fill:` の定義0回 | [d986f05](https://github.com/tittiesmyluv/zapp-lab/commit/d986f05) |
-| 天井死・疑似レジスタ列挙型 | 実在しない `r16d` 以降を `mov rNd,0` で356本列挙（初回組立 line 26 で invalid operand 即死） | [docs/brickbreaker-v2-src.txt](docs/brickbreaker-v2-src.txt) |
+| 天井死・疑似レジスタ列挙型 | `mov rNd,0` を `r8d` から `r363d` まで356本、うち `r16d` 以降は実在せず初回組立 line 26 で invalid operand 即死 | [docs/brickbreaker-v2-src.txt](docs/brickbreaker-v2-src.txt) |
 | 演算発明 | CR2 の桁違い（例 `0x4203ED3E0`） | [e2b71be](https://github.com/tittiesmyluv/zapp-lab/commit/e2b71be) |
 | 入力ガード封入 | 移動が `test r13d,` の下に埋まる | [77bd644](https://github.com/tittiesmyluv/zapp-lab/commit/77bd644) |
 | サイレント偏差 | `jb` を `cmp/jge` に置換、デッドコード、色の独創 | [faffce1](https://github.com/tittiesmyluv/zapp-lab/commit/faffce1) |
